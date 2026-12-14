@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brasa — leia, inflame, alastre</title>
 <meta name="description" content="Textos clássicos sobre arte, cultura e transformação social, em domínio público, para ler, imprimir e distribuir de graça.">
@@ -16,6 +17,9 @@ body{margin:0;background:#fff;color:var(--ink);font:19px/1.45 Crimson,Georgia,se
 a{color:inherit}
 header{background:var(--red);color:#fff;padding:56px 24px 48px}
 .wrap{max-width:1100px;margin:0 auto}
+.marca{display:flex;align-items:flex-start;gap:24px}
+.marca>div{flex:none}
+.simbolo{width:clamp(90px,22vw,260px);height:auto;flex:none;margin:clamp(0px,1vw,10px) 0 0 auto}
 h1{font:400 clamp(88px,18vw,200px)/.9 Anton,Impact,sans-serif;margin:0;letter-spacing:.01em}
 .sub{font:400 clamp(20px,3vw,30px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:14px 0 0;letter-spacing:.03em}
 .sobre{background:var(--ink);color:#fff;padding:36px 24px}
@@ -51,7 +55,7 @@ footer{border-top:6px solid var(--red);padding:24px;font-size:16px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>BRASA</h1><p class="sub">Leia, inflame, alastre</p></div></header>
+<header><div class="wrap marca"><div><h1>BRASA</h1><p class="sub">Leia, inflame, alastre</p></div><img class="simbolo" src="simbolo_branco.svg" alt=""></div></header>
 
 <section class="sobre"><div class="wrap">
 <p>Estes textos foram escritos para circular. Trabalhadores, poetas, artistas e militantes os imprimiram em folhetos, jornais e panfletos, de mão em mão. Hoje estão em domínio público, mas muitas vezes presos em edições caras e bibliotecas fechadas.</p>
@@ -59,7 +63,7 @@ footer{border-top:6px solid var(--red);padding:24px;font-size:16px}
 <p>A coleção também busca descentralizar o pensamento ocidental. Ao lado dos clássicos europeus, traz vozes da Ásia, do mundo árabe, da África e da América Latina, que pensaram a arte, o trabalho e a liberdade a partir de outros lugares e raramente chegam às nossas estantes.</p>
 <p>Uma brasa acende outra.</p>
 <a class="todos" href="autores.html">Autores</a>
-<a class="todos" href="arquivos/brasa-todos-os-livretos.zip" download>Baixar todos (56 livretos · 31,8 MB)</a>
+<a class="todos" href="arquivos/brasa-todos-os-livretos.zip" download>Baixar todos (56 livretos · 37,0 MB)</a>
 </div></section>
 
 <section class="guia"><div class="wrap">
