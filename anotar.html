@@ -269,6 +269,7 @@ $('baixar').onclick = gerarPDF;
 const q = new URLSearchParams(location.search).get('livreto');
 if (q && livreto(q)) sel.value = q;
 escolher(sel.value);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
