@@ -597,7 +597,7 @@ footer{border-top:6px solid var(--red);padding:24px;font-size:16px}
 <footer><div class="wrap">Brasa · textos em domínio público · traduções diretas dos originais, sem revisão especializada · distribuição gratuita</div></footer>
 
 <script>
-const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card')],conta=document.getElementById('conta'),vazio=document.getElementById('vazio');
+const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card[data-q]')],conta=document.getElementById('conta'),vazio=document.getElementById('vazio');
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 cards.forEach(c=>c.dataset.n=norm(c.dataset.q));
 q.addEventListener('input',()=>{const t=norm(q.value.trim());let n=0;cards.forEach(c=>{const ok=!t||c.dataset.n.includes(t);c.style.display=ok?'':'none';if(ok)n++});conta.textContent=n+(n==1?' livreto':' livretos');vazio.style.display=n?'none':'block'});
