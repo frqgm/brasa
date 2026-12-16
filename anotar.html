@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de leitura online — Brasa</title>
+<meta name="description" content="Anote a leitura de um livreto da coleção Brasa e baixe a ficha em PDF.">
+<style>
+@font-face{font-family:Anton;src:url(fontes/Anton-Regular.ttf)}
+@font-face{font-family:Crimson;src:url(fontes/CrimsonText-Regular.ttf)}
+@font-face{font-family:Crimson;font-style:italic;src:url(fontes/CrimsonText-Italic.ttf)}
+@font-face{font-family:Crimson;font-weight:600;src:url(fontes/CrimsonText-SemiBold.ttf)}
+:root{--red:#ED1C24;--ink:#111}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f0ea;color:var(--ink);font:19px/1.45 Crimson,Georgia,serif}
+a{color:inherit}
+header{background:var(--red);color:#fff;padding:18px 24px}
+header .wrap{display:flex;align-items:center;gap:16px}
+header a.home{font:400 34px/1 Anton,Impact,sans-serif;text-decoration:none;letter-spacing:.01em}
+header span{font:400 16px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+header img{height:44px;margin-left:auto}
+.wrap{max-width:760px;margin:0 auto}
+main{padding:28px 24px 60px}
+h1{font:400 clamp(30px,6vw,44px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 10px}
+.intro{margin:0 0 22px}
+.ficha{background:#fff;padding:24px;border-top:6px solid var(--red)}
+label,.rot{display:block;font:400 15px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--red);margin:20px 0 6px}
+label small,.rot small{font:italic 15px Crimson,Georgia,serif;text-transform:none;letter-spacing:0;color:#777;margin-left:6px}
+.ficha > label:first-child{margin-top:0}
+input,select,textarea{width:100%;font:18px/1.45 Crimson,Georgia,serif;color:var(--ink);border:0;border-bottom:1px solid #999;background:transparent;padding:6px 2px;border-radius:0}
+select{border:1px solid #999;padding:8px;background:#fff}
+textarea{border:1px solid #bbb;padding:10px;resize:vertical;background:#fff}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--red);outline-offset:1px}
+.linha{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.livreto{margin:6px 0 0;font-size:16px}
+.livreto a{margin-right:14px}
+.trecho{display:grid;grid-template-columns:1fr 70px 32px;gap:8px;align-items:start;margin-bottom:8px}
+.trecho textarea{min-height:64px}
+.trecho input{text-align:center}
+.x{border:0;background:none;font:400 22px Anton,sans-serif;color:#999;cursor:pointer;padding:4px}
+.mais{border:1px solid var(--ink);background:#fff;font:16px Crimson,Georgia,serif;padding:6px 14px;cursor:pointer}
+.acoes{position:sticky;bottom:0;background:#f3f0ea;padding:14px 0;margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid #ddd}
+.acoes button{font:400 18px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:10px 18px;border:0;cursor:pointer}
+.baixar{background:var(--red);color:#fff}
+.limpar{background:#fff;color:var(--ink);border:1px solid var(--ink)!important}
+#estado{font:italic 15px Crimson,Georgia,serif;color:#666;margin-left:auto}
+.aviso{font-size:16px;color:#555;margin:14px 0 0}
+@media(max-width:560px){.linha{grid-template-columns:1fr}.ficha{padding:18px}#estado{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="home" href="./">BRASA</a><span>Ficha de leitura</span><img src="simbolo_branco.svg" alt=""></div></header>
+<main><div class="wrap">
+<h1>Ficha de leitura online</h1>
+<p class="intro">Escolha o livreto, anote a leitura e baixe a ficha em PDF para guardar, imprimir ou levar ao grupo.</p>
+<form class="ficha" id="f" autocomplete="off" onsubmit="return false">
+<label for="livreto">Livreto</label>
+<select id="livreto"></select>
+<p class="livreto" id="links"></p>
+<label for="titulo">Título</label><input id="titulo">
+<label for="autor">Autor</label><input id="autor">
+<div class="linha">
+<div><label for="ano">Ano do texto</label><input id="ano"></div>
+<div><label for="lido">Lido em</label><input id="lido" placeholder="data ou período"></div>
+</div>
+<label for="nome">Seu nome <small>opcional</small></label><input id="nome">
+<label for="ideia">A ideia central <small>numa frase</small></label><textarea id="ideia" rows="2"></textarea>
+<label for="resumo">Resumo <small>com as suas palavras</small></label><textarea id="resumo" rows="7"></textarea>
+<span class="rot">Trechos que marcaram <small>copie o trecho e anote a página</small></span>
+<div id="trechos"></div>
+<button type="button" class="mais" id="maistrecho">+ outro trecho</button>
+<label for="palavras">Palavras e conceitos novos</label><textarea id="palavras" rows="4"></textarea>
+<label for="perguntas">Perguntas e discordâncias</label><textarea id="perguntas" rows="5"></textarea>
+<label for="ligacoes">Ligações <small>com outros textos, com a sua vida, com hoje</small></label><textarea id="ligacoes" rows="4"></textarea>
+<label for="grupo">Para levar ao grupo</label><textarea id="grupo" rows="3"></textarea>
+<p class="aviso">O que você escreve fica guardado só neste aparelho, neste navegador. Nada é enviado para o site. Para guardar de vez, baixe o PDF.</p>
+</form>
+<div class="acoes"><button type="button" class="baixar" id="baixar">Baixar PDF</button><button type="button" class="limpar" id="limpar">Limpar ficha</button><span id="estado"></span></div>
+</div></main>
+<script src="jspdf.umd.min.js"></script>
+<script>
+const LIVRETOS = [{"s": "1377-ibn-khaldun-o-trabalho-e-os-oficios", "t": "O trabalho e os ofícios", "a": "Ibn Khaldun", "y": "1377", "a5": "arquivos/1377-ibn-khaldun-o-trabalho-e-os-oficios-a5.pdf"}, {"s": "1516-thomas-more-utopia-dos-oficios", "t": "Utopia, dos ofícios", "a": "Thomas More", "y": "1516", "a5": "arquivos/1516-thomas-more-utopia-dos-oficios-a5.pdf"}, {"s": "1602-tommaso-campanella-a-cidade-do-sol", "t": "A Cidade do Sol", "a": "Tommaso Campanella", "y": "1602", "a5": "arquivos/1602-tommaso-campanella-a-cidade-do-sol-a5.pdf"}, {"s": "1615-guaman-poma-de-ayala-capitulo-dos-encomenderos", "t": "Capítulo dos encomenderos", "a": "Guaman Poma de Ayala", "y": "1615", "a5": "arquivos/1615-guaman-poma-de-ayala-capitulo-dos-encomenderos-a5.pdf"}, {"s": "1691-sor-juana-ines-de-la-cruz-resposta-a-soror-filoteia", "t": "Resposta a Sóror Filoteia", "a": "Sor Juana Inés de la Cruz", "y": "1691", "a5": "arquivos/1691-sor-juana-ines-de-la-cruz-resposta-a-soror-filoteia-a5.pdf"}, {"s": "1789-olaudah-equiano-o-sequestro-e-a-travessia", "t": "O sequestro e a travessia", "a": "Olaudah Equiano", "y": "1789", "a5": "arquivos/1789-olaudah-equiano-o-sequestro-e-a-travessia-a5.pdf"}, {"s": "1819-percy-bysshe-shelley-a-mascara-da-anarquia", "t": "A máscara da anarquia", "a": "Percy Bysshe Shelley", "y": "1819", "a5": "arquivos/1819-percy-bysshe-shelley-a-mascara-da-anarquia-a5.pdf"}, {"s": "1843-flora-tristan-uniao-operaria", "t": "União operária", "a": "Flora Tristan", "y": "1843", "a5": "arquivos/1843-flora-tristan-uniao-operaria-a5.pdf"}, {"s": "1844-1850-heinrich-heine-os-teceloes-da-silesia-e-outros-poemas", "t": "Os tecelões da Silésia e outros poemas", "a": "Heinrich Heine", "y": "1844-1850", "a5": "arquivos/1844-1850-heinrich-heine-os-teceloes-da-silesia-e-outros-poemas-a5.pdf"}, {"s": "1849-karl-marx-trabalho-assalariado-e-capital", "t": "Trabalho assalariado e capital", "a": "Karl Marx", "y": "1849", "a5": "arquivos/1849-karl-marx-trabalho-assalariado-e-capital-a5.pdf"}, {"s": "1851-sojourner-truth-e-eu-nao-sou-uma-mulher", "t": "E eu não sou uma mulher?", "a": "Sojourner Truth", "y": "1851", "a5": "arquivos/1851-sojourner-truth-e-eu-nao-sou-uma-mulher-a5.pdf"}, {"s": "1852-frederick-douglass-o-que-e-o-4-de-julho-para-o-escravo", "t": "O que é o 4 de Julho para o escravo?", "a": "Frederick Douglass", "y": "1852", "a5": "arquivos/1852-frederick-douglass-o-que-e-o-4-de-julho-para-o-escravo-a5.pdf"}, {"s": "1853-john-ruskin-a-natureza-do-gotico", "t": "A natureza do gótico", "a": "John Ruskin", "y": "1853", "a5": "arquivos/1853-john-ruskin-a-natureza-do-gotico-a5.pdf"}, {"s": "1859-1880-luiz-gama-quem-sou-eu-e-duas-cartas", "t": "Quem sou eu e duas cartas", "a": "Luiz Gama", "y": "1859-1880", "a5": "arquivos/1859-1880-luiz-gama-quem-sou-eu-e-duas-cartas-a5.pdf"}, {"s": "1869-castro-alves-o-navio-negreiro", "t": "O navio negreiro", "a": "Castro Alves", "y": "1869", "a5": "arquivos/1869-castro-alves-o-navio-negreiro-a5.pdf"}, {"s": "1871-1890-louise-michel-tomada-de-posse-e-outros-textos", "t": "Tomada de posse e outros textos", "a": "Louise Michel", "y": "1871-1890", "a5": "arquivos/1871-1890-louise-michel-tomada-de-posse-e-outros-textos-a5.pdf"}, {"s": "1880-piotr-kropotkin-aos-jovens", "t": "Aos jovens", "a": "Piotr Kropotkin", "y": "1880", "a5": "arquivos/1880-piotr-kropotkin-aos-jovens-a5.pdf"}, {"s": "1880-paul-lafargue-o-direito-a-preguica", "t": "O direito à preguiça", "a": "Paul Lafargue", "y": "1880", "a5": "arquivos/1880-paul-lafargue-o-direito-a-preguica-a5.pdf"}, {"s": "1883-1891-jose-marti-nossa-america-e-karl-marx-morreu", "t": "Nossa América e Karl Marx morreu", "a": "José Martí", "y": "1883-1891", "a5": "arquivos/1883-1891-jose-marti-nossa-america-e-karl-marx-morreu-a5.pdf"}, {"s": "1884-william-morris-arte-e-socialismo", "t": "Arte e socialismo", "a": "William Morris", "y": "1884", "a5": "arquivos/1884-william-morris-arte-e-socialismo-a5.pdf"}, {"s": "1884-william-morris-trabalho-util-versus-labuta-inutil", "t": "Trabalho útil versus labuta inútil", "a": "William Morris", "y": "1884", "a5": "arquivos/1884-william-morris-trabalho-util-versus-labuta-inutil-a5.pdf"}, {"s": "1886-eleanor-marx-e-edward-aveling-a-questao-da-mulher", "t": "A questão da mulher", "a": "Eleanor Marx e Edward Aveling", "y": "1886", "a5": "arquivos/1886-eleanor-marx-e-edward-aveling-a-questao-da-mulher-a5.pdf"}, {"s": "1891-oscar-wilde-a-alma-do-homem-sob-o-socialismo", "t": "A alma do homem sob o socialismo", "a": "Oscar Wilde", "y": "1891", "a5": "arquivos/1891-oscar-wilde-a-alma-do-homem-sob-o-socialismo-a5.pdf"}, {"s": "1892-ida-b-wells-horrores-do-sul", "t": "Horrores do Sul", "a": "Ida B. Wells", "y": "1892", "a5": "arquivos/1892-ida-b-wells-horrores-do-sul-a5.pdf"}, {"s": "1897-1898-liev-tolstoi-o-que-e-arte", "t": "O que é arte?", "a": "Liev Tolstói", "y": "1897-1898", "a5": "arquivos/1897-1898-liev-tolstoi-o-que-e-arte-a5.pdf"}, {"s": "1898-cruz-e-sousa-emparedado", "t": "Emparedado", "a": "Cruz e Sousa", "y": "1898", "a5": "arquivos/1898-cruz-e-sousa-emparedado-a5.pdf"}, {"s": "1899-1903-maksim-gorki-a-cancao-do-petrel-e-outros-textos", "t": "A canção do petrel e outros textos", "a": "Maksim Górki", "y": "1899-1903", "a5": "arquivos/1899-1903-maksim-gorki-a-cancao-do-petrel-e-outros-textos-a5.pdf"}, {"s": "1899-1911-kotoku-shusui-antes-da-execucao-e-outros-escritos", "t": "Antes da execução e outros escritos", "a": "Kotoku Shusui", "y": "1899-1911", "a5": "arquivos/1899-1911-kotoku-shusui-antes-da-execucao-e-outros-escritos-a5.pdf"}, {"s": "1905-vladimir-lenin-a-organizacao-do-partido-e-a-literatura-de-partido", "t": "A organização do partido e a literatura de partido", "a": "Vladímir Lênin", "y": "1905", "a5": "arquivos/1905-vladimir-lenin-a-organizacao-do-partido-e-a-literatura-de-partido-a5.pdf"}, {"s": "1905-jack-london-revolucao", "t": "Revolução", "a": "Jack London", "y": "1905", "a5": "arquivos/1905-jack-london-revolucao-a5.pdf"}, {"s": "1905-1907-manuel-gonzalez-prada-o-intelectual-e-o-operario", "t": "O intelectual e o operário", "a": "Manuel González Prada", "y": "1905-1907", "a5": "arquivos/1905-1907-manuel-gonzalez-prada-o-intelectual-e-o-operario-a5.pdf"}, {"s": "1906-jack-london-o-que-a-vida-significa-para-mim", "t": "O que a vida significa para mim", "a": "Jack London", "y": "1906", "a5": "arquivos/1906-jack-london-o-que-a-vida-significa-para-mim-a5.pdf"}, {"s": "1907-he-yin-zhen-manifesto-das-mulheres", "t": "Manifesto das mulheres", "a": "He-Yin Zhen", "y": "1907", "a5": "arquivos/1907-he-yin-zhen-manifesto-das-mulheres-a5.pdf"}, {"s": "1907-aleksandr-bogdanov-o-critico-pterodactilo", "t": "O crítico-pterodáctilo", "a": "Aleksandr Bogdánov", "y": "1907", "a5": "arquivos/1907-aleksandr-bogdanov-o-critico-pterodactilo-a5.pdf"}, {"s": "1907-clara-zetkin-o-voto-feminino", "t": "O voto feminino", "a": "Clara Zetkin", "y": "1907", "a5": "arquivos/1907-clara-zetkin-o-voto-feminino-a5.pdf"}, {"s": "1908-1917-subramania-bharati-a-nova-russia-e-outros-poemas", "t": "A nova Rússia e outros poemas", "a": "Subramania Bharati", "y": "1908-1917", "a5": "arquivos/1908-1917-subramania-bharati-a-nova-russia-e-outros-poemas-a5.pdf"}, {"s": "1910-voltairine-de-cleyre-a-ideia-dominante", "t": "A ideia dominante", "a": "Voltairine de Cleyre", "y": "1910", "a5": "arquivos/1910-voltairine-de-cleyre-a-ideia-dominante-a5.pdf"}, {"s": "1911-emma-goldman-o-drama-moderno", "t": "O drama moderno", "a": "Emma Goldman", "y": "1911", "a5": "arquivos/1911-emma-goldman-o-drama-moderno-a5.pdf"}, {"s": "1912-gueorgui-plekhanov-a-arte-e-a-vida-social", "t": "A arte e a vida social", "a": "Gueórgui Plekhánov", "y": "1912", "a5": "arquivos/1912-gueorgui-plekhanov-a-arte-e-a-vida-social-a5.pdf"}, {"s": "1912-rosa-luxemburg-voto-feminino-e-luta-de-classes", "t": "Voto feminino e luta de classes", "a": "Rosa Luxemburg", "y": "1912", "a5": "arquivos/1912-rosa-luxemburg-voto-feminino-e-luta-de-classes-a5.pdf"}, {"s": "1913-1915-ito-noe-o-caminho-da-mulher-nova-e-outros-escritos", "t": "O caminho da mulher nova e outros escritos", "a": "Ito Noe", "y": "1913-1915", "a5": "arquivos/1913-1915-ito-noe-o-caminho-da-mulher-nova-e-outros-escritos-a5.pdf"}, {"s": "1915-kazimir-malevich-do-cubismo-e-futurismo-ao-suprematismo", "t": "Do cubismo e futurismo ao suprematismo", "a": "Kazimir Malevich", "y": "1915", "a5": "arquivos/1915-kazimir-malevich-do-cubismo-e-futurismo-ao-suprematismo-a5.pdf"}, {"s": "1916-ricardo-flores-magon-terra-e-liberdade", "t": "Terra e Liberdade", "a": "Ricardo Flores Magón", "y": "1916", "a5": "arquivos/1916-ricardo-flores-magon-terra-e-liberdade-a5.pdf"}, {"s": "1916-sol-plaatje-uma-noite-com-os-fugitivos", "t": "Uma noite com os fugitivos", "a": "Sol Plaatje", "y": "1916", "a5": "arquivos/1916-sol-plaatje-uma-noite-com-os-fugitivos-a5.pdf"}, {"s": "1916-1918-rosa-luxemburg-cartas-da-prisao", "t": "Cartas da prisão", "a": "Rosa Luxemburg", "y": "1916-1918", "a5": "arquivos/1916-1918-rosa-luxemburg-cartas-da-prisao-a5.pdf"}, {"s": "1917-antonio-gramsci-odeio-os-indiferentes", "t": "Odeio os indiferentes", "a": "Antonio Gramsci", "y": "1917", "a5": "arquivos/1917-antonio-gramsci-odeio-os-indiferentes-a5.pdf"}, {"s": "1917-1918-chen-duxiu-e-li-dazhao-revolucao-literaria-e-vitoria-do-bolchevismo", "t": "Revolução literária e vitória do bolchevismo", "a": "Chen Duxiu e Li Dazhao", "y": "1917-1918", "a5": "arquivos/1917-1918-chen-duxiu-e-li-dazhao-revolucao-literaria-e-vitoria-do-bolchevismo-a5.pdf"}, {"s": "1917-1921-antonio-gramsci-a-revolucao-contra-o-capital", "t": "A revolução contra O capital", "a": "Antonio Gramsci", "y": "1917-1921", "a5": "arquivos/1917-1921-antonio-gramsci-a-revolucao-contra-o-capital-a5.pdf"}, {"s": "1918-1921-vladimir-maiakovski-ordem-ao-exercito-da-arte-e-outros-poemas", "t": "Ordem ao exército da arte e outros poemas", "a": "Vladímir Maiakóvski", "y": "1918-1921", "a5": "arquivos/1918-1921-vladimir-maiakovski-ordem-ao-exercito-da-arte-e-outros-poemas-a5.pdf"}, {"s": "1919-1922-claude-mckay-se-temos-de-morrer-e-outros-poemas", "t": "Se temos de morrer e outros poemas", "a": "Claude McKay", "y": "1919-1922", "a5": "arquivos/1919-1922-claude-mckay-se-temos-de-morrer-e-outros-poemas-a5.pdf"}, {"s": "1921-tan-malaka-a-escola-do-povo", "t": "A escola do povo", "a": "Tan Malaka", "y": "1921", "a5": "arquivos/1921-tan-malaka-a-escola-do-povo-a5.pdf"}, {"s": "1921-antonio-gramsci-marinetti-revolucionario", "t": "Marinetti revolucionário?", "a": "Antonio Gramsci", "y": "1921", "a5": "arquivos/1921-antonio-gramsci-marinetti-revolucionario-a5.pdf"}, {"s": "1921-lima-barreto-o-destino-da-literatura", "t": "O destino da literatura", "a": "Lima Barreto", "y": "1921", "a5": "arquivos/1921-lima-barreto-o-destino-da-literatura-a5.pdf"}, {"s": "1921-1936-muhammad-iqbal-lenin-diante-de-deus-e-outros-poemas", "t": "Lênin diante de Deus e outros poemas", "a": "Muhammad Iqbal", "y": "1921-1936", "a5": "arquivos/1921-1936-muhammad-iqbal-lenin-diante-de-deus-e-outros-poemas-a5.pdf"}, {"s": "1922-mario-de-andrade-prefacio-interessantissimo", "t": "Prefácio interessantíssimo", "a": "Mário de Andrade", "y": "1922", "a5": "arquivos/1922-mario-de-andrade-prefacio-interessantissimo-a5.pdf"}, {"s": "1923-leon-trotski-a-arte-da-revolucao-e-a-arte-socialista", "t": "A arte da revolução e a arte socialista", "a": "Leon Trótski", "y": "1923", "a5": "arquivos/1923-leon-trotski-a-arte-da-revolucao-e-a-arte-socialista-a5.pdf"}, {"s": "1923-aleksandra-kollontai-abram-caminho-ao-eros-alado", "t": "Abram caminho ao Eros alado", "a": "Aleksandra Kollontai", "y": "1923", "a5": "arquivos/1923-aleksandra-kollontai-abram-caminho-ao-eros-alado-a5.pdf"}, {"s": "1923-1929-nadejda-krupskaia-a-educacao-e-nossas-tarefas", "t": "A educação e Nossas tarefas", "a": "Nadejda Krupskaia", "y": "1923-1929", "a5": "arquivos/1923-1929-nadejda-krupskaia-a-educacao-e-nossas-tarefas-a5.pdf"}, {"s": "1924-anatoli-lunatcharski-lenin-e-a-arte", "t": "Lênin e a arte", "a": "Anatóli Lunatchárski", "y": "1924", "a5": "arquivos/1924-anatoli-lunatcharski-lenin-e-a-arte-a5.pdf"}, {"s": "1924-1928-oswald-de-andrade-manifestos", "t": "Manifestos", "a": "Oswald de Andrade", "y": "1924-1928", "a5": "arquivos/1924-1928-oswald-de-andrade-manifestos-a5.pdf"}, {"s": "1926-jose-carlos-mariategui-arte-revolucao-e-decadencia", "t": "Arte, revolução e decadência", "a": "José Carlos Mariátegui", "y": "1926", "a5": "arquivos/1926-jose-carlos-mariategui-arte-revolucao-e-decadencia-a5.pdf"}, {"s": "1927-lu-xun-a-literatura-numa-epoca-de-revolucao", "t": "A literatura numa época de revolução", "a": "Lu Xun", "y": "1927", "a5": "arquivos/1927-lu-xun-a-literatura-numa-epoca-de-revolucao-a5.pdf"}, {"s": "1927-maria-lacerda-de-moura-feminismo-ou-caridade", "t": "Feminismo ou caridade", "a": "Maria Lacerda de Moura", "y": "1927", "a5": "arquivos/1927-maria-lacerda-de-moura-feminismo-ou-caridade-a5.pdf"}, {"s": "1928-julio-antonio-mella-o-que-e-a-arpa", "t": "O que é a ARPA?", "a": "Julio Antonio Mella", "y": "1928", "a5": "arquivos/1928-julio-antonio-mella-o-que-e-a-arpa-a5.pdf"}, {"s": "1930-rabindranath-tagore-cartas-da-russia", "t": "Cartas da Rússia", "a": "Rabindranath Tagore", "y": "1930", "a5": "arquivos/1930-rabindranath-tagore-cartas-da-russia-a5.pdf"}, {"s": "1931-walter-benjamin-pequena-historia-da-fotografia", "t": "Pequena história da fotografia", "a": "Walter Benjamin", "y": "1931", "a5": "arquivos/1931-walter-benjamin-pequena-historia-da-fotografia-a5.pdf"}, {"s": "1934-walter-benjamin-o-autor-como-produtor", "t": "O autor como produtor", "a": "Walter Benjamin", "y": "1934", "a5": "arquivos/1934-walter-benjamin-o-autor-como-produtor-a5.pdf"}, {"s": "1935-qu-qiubai-palavras-superfluas", "t": "Palavras supérfluas", "a": "Qu Qiubai", "y": "1935", "a5": "arquivos/1935-qu-qiubai-palavras-superfluas-a5.pdf"}, {"s": "1936-walter-benjamin-a-obra-de-arte-na-era-de-sua-reprodutibilidade-tecnica", "t": "A obra de arte na era de sua reprodutibilidade técnica", "a": "Walter Benjamin", "y": "1936", "a5": "arquivos/1936-walter-benjamin-a-obra-de-arte-na-era-de-sua-reprodutibilidade-tecnica-a5.pdf"}, {"s": "1936-premchand-o-objetivo-da-literatura", "t": "O objetivo da literatura", "a": "Premchand", "y": "1936", "a5": "arquivos/1936-premchand-o-objetivo-da-literatura-a5.pdf"}, {"s": "1937-1939-cesar-vallejo-espanha-afasta-de-mim-este-calice", "t": "Espanha, afasta de mim este cálice", "a": "César Vallejo", "y": "1937-1939", "a5": "arquivos/1937-1939-cesar-vallejo-espanha-afasta-de-mim-este-calice-a5.pdf"}, {"s": "1938-agnes-smedley-de-yenan-a-sian", "t": "De Yenan a Sian", "a": "Agnes Smedley", "y": "1938", "a5": "arquivos/1938-agnes-smedley-de-yenan-a-sian-a5.pdf"}, {"s": "1938-mario-de-andrade-o-artista-e-o-artesao", "t": "O artista e o artesão", "a": "Mário de Andrade", "y": "1938", "a5": "arquivos/1938-mario-de-andrade-o-artista-e-o-artesao-a5.pdf"}, {"s": "anos-1920-kobayashi-takiji-o-cao-que-mata-gente", "t": "O cão que mata gente", "a": "Kobayashi Takiji", "y": "Anos 1920", "a5": "arquivos/anos-1920-kobayashi-takiji-o-cao-que-mata-gente-a5.pdf"}];
+const SITE = 'frqgm.github.io/brasa';
+const BASE = '';
+const $ = id => document.getElementById(id);
+const CAMPOS = ['titulo','autor','ano','lido','nome','ideia','resumo','palavras','perguntas','ligacoes','grupo'];
+const OUTRO = '_outro';
+let atual = null;
+
+// ---------- armazenamento (só neste navegador) ----------
+const mem = {
+  get(k){ try{ return JSON.parse(localStorage.getItem('brasa-ficha:'+k)) }catch(e){ return null } },
+  set(k,v){ try{ localStorage.setItem('brasa-ficha:'+k, JSON.stringify(v)); return true }catch(e){ return false } },
+  del(k){ try{ localStorage.removeItem('brasa-ficha:'+k) }catch(e){} }
+};
+
+// ---------- lista de livretos ----------
+const sel = $('livreto');
+sel.add(new Option('Escolha um livreto…', ''));
+LIVRETOS.forEach(l => sel.add(new Option(`${l.t} — ${l.a} (${l.y})`, l.s)));
+sel.add(new Option('Outro texto (preencher à mão)', OUTRO));
+
+function livreto(s){ return LIVRETOS.find(l => l.s === s) }
+
+// ---------- trechos ----------
+function addTrecho(t = '', p = ''){
+  const d = document.createElement('div'); d.className = 'trecho';
+  d.innerHTML = '<textarea rows="2" placeholder="trecho"></textarea><input placeholder="p." inputmode="numeric"><button type="button" class="x" title="remover">×</button>';
+  d.querySelector('textarea').value = t; d.querySelector('input').value = p;
+  d.querySelector('.x').onclick = () => { d.remove(); if(!$('trechos').children.length) addTrecho(); salvar() };
+  $('trechos').appendChild(d);
+}
+$('maistrecho').onclick = () => { addTrecho(); $('trechos').lastChild.querySelector('textarea').focus() };
+function trechos(){
+  return [...$('trechos').children].map(d => ({t: d.querySelector('textarea').value, p: d.querySelector('input').value}))
+}
+
+// ---------- carregar / salvar ----------
+function dados(){ const o = {}; CAMPOS.forEach(c => o[c] = $(c).value); o.trechos = trechos(); return o }
+function preencher(o){
+  CAMPOS.forEach(c => $(c).value = o[c] || '');
+  $('trechos').innerHTML = '';
+  (o.trechos && o.trechos.length ? o.trechos : [{}]).forEach(x => addTrecho(x.t || '', x.p || ''));
+}
+function escolher(s){
+  atual = s || OUTRO;
+  const l = livreto(s);
+  const nome = mem.get('_nome') || '';
+  const salvo = s ? mem.get(s) : null;
+  if (salvo) preencher(salvo);
+  else preencher({titulo: l ? l.t : '', autor: l ? l.a : '', ano: l ? l.y : '', nome});
+  $('links').innerHTML = l ? `<a href="${BASE}ler/${l.s}.html">Ler o livreto</a><a href="${BASE}${l.a5}">PDF (A5)</a>` : '';
+  $('estado').textContent = salvo ? 'Ficha recuperada deste aparelho.' : '';
+  if (s && s !== OUTRO && history.replaceState) history.replaceState(null, '', '?livreto=' + s);
+}
+let tm;
+function salvar(){
+  clearTimeout(tm);
+  tm = setTimeout(() => {
+    const ok = mem.set(atual, dados());
+    if ($('nome').value) mem.set('_nome', $('nome').value);
+    $('estado').textContent = ok ? 'Salvo neste aparelho.' : 'Este navegador não deixa salvar. Baixe o PDF antes de sair.';
+  }, 400);
+}
+$('f').addEventListener('input', salvar);
+sel.onchange = () => escolher(sel.value);
+$('limpar').onclick = () => {
+  if (!confirm('Apagar tudo o que foi escrito nesta ficha?')) return;
+  if (atual) mem.del(atual);
+  escolher(atual); $('estado').textContent = 'Ficha limpa.';
+};
+
+// ---------- PDF ----------
+let fontes = null;
+async function b64(url){
+  const buf = await (await fetch(url)).arrayBuffer();
+  let s = '', b = new Uint8Array(buf);
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+async function carregarFontes(){
+  if (fontes) return fontes;
+  const [an, cr, ci, sb] = await Promise.all(['Anton-Regular','CrimsonText-Regular','CrimsonText-Italic','CrimsonText-SemiBold'].map(f => b64('fontes/' + f + '.ttf')));
+  const img = await new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = 'simbolo_preto_ficha.png' });
+  return fontes = {an, cr, ci, sb, img};
+}
+
+async function gerarPDF(){
+  const btn = $('baixar'); btn.disabled = true; btn.textContent = 'Gerando…';
+  try {
+    const F = await carregarFontes();
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({unit: 'mm', format: 'a4'});
+    doc.addFileToVFS('Anton.ttf', F.an); doc.addFont('Anton.ttf', 'Anton', 'normal');
+    doc.addFileToVFS('Crimson.ttf', F.cr); doc.addFont('Crimson.ttf', 'Crimson', 'normal');
+    doc.addFileToVFS('CrimsonIt.ttf', F.ci); doc.addFont('CrimsonIt.ttf', 'Crimson', 'italic');
+    doc.addFileToVFS('CrimsonSB.ttf', F.sb); doc.addFont('CrimsonSB.ttf', 'Crimson', 'bold');
+    const d = dados();
+    const W = 210, H = 297, M = 18, X2 = W - M, BOT = H - 20;
+    const RED = [237, 28, 36], CINZA = [150, 150, 150];
+    let y;
+
+    function cabecalho(primeira){
+      // sem chapado: título, punho e fio preto grosso (econômico para imprimir)
+      const sw = 22, sh = sw * F.img.height / F.img.width, yc = 17;
+      doc.addImage(F.img, 'PNG', X2 - sw, yc - sh * 0.5, sw, sh);
+      doc.setTextColor(0); doc.setFont('Anton', 'normal'); doc.setFontSize(22);
+      doc.text('BRASA', M, yc + 2.8);
+      doc.setFontSize(11); doc.text('FICHA DE LEITURA', M + 30, yc + 1.4);
+      doc.setDrawColor(0); doc.setLineWidth(0.7); doc.line(M, 30, X2, 30);
+      y = 40;
+    }
+    function rodape(){
+      const n = doc.getNumberOfPages();
+      for (let i = 1; i <= n; i++){
+        doc.setPage(i); doc.setFont('Crimson', 'italic'); doc.setFontSize(9); doc.setTextColor(...CINZA);
+        doc.text('Ficha de leitura da coleção Brasa · ' + SITE + (n > 1 ? `  ·  ${i}/${n}` : ''), W / 2, H - 10, {align: 'center'});
+      }
+    }
+    function cabe(h){ if (y + h > BOT){ doc.addPage(); cabecalho(false) } }
+    function rotulo(t, nota){
+      cabe(14);
+      doc.setFont('Anton', 'normal'); doc.setFontSize(9.5); doc.setTextColor(...RED); doc.text(t, M, y);
+      if (nota){ const w = doc.getTextWidth(t); doc.setFont('Crimson', 'italic'); doc.setFontSize(9.5); doc.setTextColor(...CINZA); doc.text(nota, M + w + 2.5, y) }
+      y += 5.5;
+    }
+    function linhas(n){ doc.setDrawColor(...CINZA); doc.setLineWidth(0.2); for (let i = 0; i < n; i++){ cabe(8); y += 7; doc.line(M, y, X2, y) } y += 4 }
+    function corpo(txt, x1 = M, x2 = X2, estilo = 'normal'){
+      doc.setFont('Crimson', estilo); doc.setFontSize(11.5); doc.setTextColor(0);
+      const ls = doc.splitTextToSize(txt.trim(), x2 - x1), lh = 5.4;
+      ls.forEach(l => { cabe(lh); doc.text(l, x1, y + 1); y += lh });
+      y += 4;
+    }
+    function secao(t, v, nota, vazias){
+      if (v && v.trim()){ rotulo(t, nota); corpo(v); return }
+      // em branco: rótulo e linhas para escrever à mão juntos; encolhe para caber, sem abrir página só para isso
+      const cabem = Math.floor((BOT - y - 6) / 7);
+      if (cabem < 1){ doc.addPage(); cabecalho(false) }
+      rotulo(t, nota); linhas(Math.max(1, Math.min(vazias, cabem < 1 ? vazias : cabem)));
+    }
+    function campo(t, v, x1, x2, yy){
+      doc.setFont('Anton', 'normal'); doc.setFontSize(9.5); doc.setTextColor(...RED); doc.text(t, x1, yy);
+      const w = doc.getTextWidth(t) + 3;
+      doc.setFont('Crimson', 'normal'); doc.setFontSize(12); doc.setTextColor(0);
+      const ls = doc.splitTextToSize(v || '', x2 - x1 - w);
+      doc.text(ls.length ? ls : [''], x1 + w, yy);
+      doc.setDrawColor(...CINZA); doc.setLineWidth(0.2); doc.line(x1 + w, yy + 1.5 + (ls.length - 1 || 0) * 5, x2, yy + 1.5 + (ls.length - 1 || 0) * 5);
+      return Math.max(ls.length, 1) * 5;
+    }
+
+    cabecalho(true);
+    y += campo('TÍTULO', d.titulo, M, X2, y) + 4;
+    y += campo('AUTOR', d.autor, M, X2, y) + 4;
+    const mid = M + (X2 - M) / 2;
+    const h1 = campo('ANO DO TEXTO', d.ano, M, mid - 5, y), h2 = campo('LIDO EM', d.lido, mid + 5, X2, y);
+    y += Math.max(h1, h2) + 4;
+    if (d.nome.trim()){ y += campo('LEITOR(A)', d.nome, M, X2, y) + 4 }
+    y += 4;
+    secao('A IDEIA CENTRAL', d.ideia, 'numa frase', 2);
+    secao('RESUMO', d.resumo, 'com as suas palavras', 6);
+    rotulo('TRECHOS QUE MARCARAM');
+    const ts = d.trechos.filter(x => x.t.trim());
+    if (ts.length){
+      ts.forEach(x => {
+        const ini = y, pg = doc.getNumberOfPages();
+        if (x.p.trim()){ doc.setFont('Crimson', 'bold'); doc.setFontSize(10.5); doc.setTextColor(...RED); doc.text('p. ' + x.p.trim(), X2, y + 1, {align: 'right'}) }
+        corpo('“' + x.t.trim() + '”', M + 4, X2 - 16, 'italic');
+        doc.setDrawColor(...RED); doc.setLineWidth(0.6);
+        if (doc.getNumberOfPages() === pg) doc.line(M, ini - 2.5, M, y - 5);
+      });
+    } else linhas(4);
+    secao('PALAVRAS E CONCEITOS NOVOS', d.palavras, '', 3);
+    secao('PERGUNTAS E DISCORDÂNCIAS', d.perguntas, '', 4);
+    secao('LIGAÇÕES', d.ligacoes, 'com outros textos, com a sua vida, com hoje', 3);
+    secao('PARA LEVAR AO GRUPO', d.grupo, '', 2);
+    rodape();
+    doc.setProperties({title: 'Ficha de leitura — ' + (d.titulo || 'Brasa'), author: d.nome || '', creator: 'Coleção Brasa'});
+    const nomeArq = ('Ficha de leitura - ' + (d.titulo || 'Brasa')).replace(/[\\/:*?"<>|]/g, '').slice(0, 90) + '.pdf';
+    doc.save(nomeArq);
+    $('estado').textContent = 'PDF baixado.';
+  } catch (e) {
+    console.error(e); alert('Não foi possível gerar o PDF. Verifique a conexão e tente de novo.');
+  } finally { btn.disabled = false; btn.textContent = 'Baixar PDF' }
+}
+$('baixar').onclick = gerarPDF;
+
+// ---------- início: ?livreto=... vem do botão do livreto ----------
+const q = new URLSearchParams(location.search).get('livreto');
+if (q && livreto(q)) sel.value = q;
+escolher(sel.value);
+</script>
+</body>
+</html>
