@@ -1,4 +1,4 @@
-// Brasa — ajustes de leitura (tamanho da letra, modo noturno), continuar de onde parou e leitura sem internet.
+// Alastra — ajustes de leitura (tamanho da letra, modo noturno), continuar de onde parou e leitura sem internet.
 {
 const LS = {
   get(k, d){ try{ const v = localStorage.getItem('brasa-' + k); return v === null ? d : JSON.parse(v) }catch(e){ return d } },
@@ -20,7 +20,18 @@ html.noite .lendo{background:#4a3c00!important;box-shadow:0 0 0 6px #4a3c00!impo
 #continuar span{flex:1}
 #continuar button{font:400 16px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;border:2px solid #ED1C24;background:#ED1C24;color:#fff;min-height:44px;padding:0 14px;cursor:pointer}
 #continuar button.x{background:none;border-color:#fff;min-width:44px;padding:0}
-@media(max-width:560px){.barra nav{display:none}}`;
+@media(max-width:560px){.barra nav{display:none}}
+.barra{position:sticky;top:0;z-index:25;transition:transform .2s}
+.barra.oculta{transform:translateY(-100%)}
+#progresso{position:fixed;top:0;left:0;height:4px;width:0;background:#111;z-index:26;pointer-events:none}
+html.noite #progresso{background:#ff6b70}
+main h2{scroll-margin-top:80px}
+.sumario{border:2px solid currentColor;padding:0 16px;margin:0 0 28px}
+.sumario summary{cursor:pointer;font:400 18px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:12px 0;min-height:44px}
+.sumario ul{list-style:none;margin:0 0 14px;padding:0;font-size:17px;line-height:1.35}
+.sumario li{margin:0 0 8px}
+.sumario a{color:inherit}
+@media (prefers-reduced-motion:reduce){.barra{transition:none}}`;
 document.head.appendChild(st);
 
 // ---------- tamanho da letra e modo noturno (guardados neste aparelho) ----------
@@ -41,6 +52,39 @@ if (barra){
   const bn = aj.querySelector('#a-noite');
   bn.setAttribute('aria-pressed', String(!!LS.get('noite', false)));
   bn.onclick = () => { const v = !LS.get('noite', false); LS.set('noite', v); bn.setAttribute('aria-pressed', String(v)); aplicaNoite() };
+}
+
+
+// ---------- sumário (textos com várias partes) ----------
+{
+  const EXTRA = /^(sobre (o|a|os|as) autor(a|es|as)?|o projeto alastra)$/i;   // partes que não são do texto
+  const hs = [...document.querySelectorAll('main h2')].filter(h => h.textContent.trim() && !EXTRA.test(h.textContent.trim()));
+  if (hs.length >= 3){
+    hs.forEach((h, i) => { if (!h.id) h.id = 'parte-' + (i + 1) });
+    const d = document.createElement('details'); d.className = 'sumario';
+    const lim = s => s.length > 90 ? s.slice(0, 88).trim() + '…' : s;
+    d.innerHTML = `<summary>Sumário · ${hs.length} partes</summary><ul>` + hs.map(h => `<li><a href="#${h.id}"></a></li>`).join('') + '</ul>';
+    d.querySelectorAll('a').forEach((a, i) => { a.textContent = lim(hs[i].textContent.replace(/\s+/g, ' ').trim()) });
+    const w = document.querySelector('main .wrap') || main; w.insertBefore(d, w.firstChild);
+  }
+}
+
+// ---------- barra de progresso e cabeçalho que volta ao rolar para cima ----------
+{
+  const pr = document.createElement('div'); pr.id = 'progresso'; document.body.appendChild(pr);
+  let ult = scrollY, pend = false;
+  function atualiza(){
+    pend = false;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    pr.style.width = (h > 0 ? Math.min(100, 100 * scrollY / h) : 0) + '%';
+    if (barra){
+      if (scrollY > 200 && scrollY > ult + 4) barra.classList.add('oculta');
+      else if (scrollY < ult - 4 || scrollY < 200) barra.classList.remove('oculta');
+    }
+    ult = scrollY;
+  }
+  addEventListener('scroll', () => { if (!pend){ pend = true; requestAnimationFrame(atualiza) } }, {passive: true});
+  atualiza();
 }
 
 // ---------- continuar de onde parou ----------

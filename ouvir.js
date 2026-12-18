@@ -1,4 +1,4 @@
-// Brasa — "Ouvir": o próprio navegador lê o texto em voz alta (Web Speech API, sem servidor, sem custo).
+// Alastra — "Ouvir": o próprio navegador lê o texto em voz alta (Web Speech API, sem servidor, sem custo).
 {
 const S = window.speechSynthesis, btn = document.getElementById('ouvir');
 if (S && btn && typeof SpeechSynthesisUtterance !== 'undefined') {

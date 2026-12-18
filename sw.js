@@ -1,5 +1,5 @@
-// Brasa — leitura sem internet. Guarda neste aparelho as páginas já abertas (não guarda PDFs, EPUBs nem o pacote).
-const CACHE = 'brasa-v1';
+// Alastra — leitura sem internet. Guarda neste aparelho as páginas já abertas (não guarda PDFs, EPUBs nem o pacote).
+const CACHE = 'alastra-v1';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
